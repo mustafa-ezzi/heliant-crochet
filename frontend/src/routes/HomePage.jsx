@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Gift, Heart, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Scribble, YarnLoop } from "../components/Doodles";
+import { YarnLoop } from "../components/Doodles";
+import ExpandingHero from "../components/ExpandingHero";
 import Flower from "../components/Flower";
+import { CustomerNotes, KindTiles, LovedRow, Promises, StudioReel, Ticker } from "../components/HomeSections";
 import ProductCard from "../components/ProductCard";
 import QuietTable from "../components/QuietTable";
 import StepGrid from "../components/StepGrid";
 import { postJson, useProducts } from "../lib/catalog";
 import { pageTitle } from "../lib/brand";
+import { useReveal } from "../lib/motion";
 import { usePageTitle } from "../lib/usePageTitle";
 
 const FEATURES = [
@@ -32,9 +35,11 @@ const FEATURES = [
 ];
 
 export default function HomePage() {
+  const root = useRef(null);
   const [stitchNote, setStitchNote] = useState("");
   const { status, products } = useProducts();
   usePageTitle(pageTitle("Handmade crochet, stitched slowly"));
+  useReveal(root, [status]);
 
   async function onStitchSubmit(event) {
     event.preventDefault();
@@ -48,51 +53,17 @@ export default function HomePage() {
   }
 
   return (
-    <main className="home">
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">Handmade crochet</p>
-            <h1>
-              Soft things,
-              <span>
-                stitched <Scribble>slowly</Scribble>.
-              </span>
-            </h1>
-            <p className="hero-lead">
-              Small-batch crochet for bright homes and everyday adventures. Each piece is shaped by
-              hand, one loop at a time.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn" to="/shop">
-                <Sparkles size={17} strokeWidth={2} />
-                Shop the latest
-              </Link>
-              <Link className="btn btn-paper" to="/about">
-                About the studio
-              </Link>
-            </div>
-            <p className="hero-aside">made by hand, kept for years ♡</p>
-          </div>
-          <div className="hero-photo">
-            <div className="hero-frame">
-              <img src="/images/heliant-hero-bag.jpg" alt="Lilac and cream floral crochet shoulder bag" />
-              <span className="sticker sticker-rose">New drop</span>
-            </div>
-            <Flower className="hero-doodle" />
-            <p className="hero-note">each piece is one of a kind</p>
-          </div>
-        </div>
-      </section>
+    <main className="home" ref={root}>
+      <ExpandingHero />
 
-      <div className="scallop-to-blush" aria-hidden="true" />
+      <Ticker />
 
       <section className="feature-band" aria-label="What to expect">
         <div className="wrap feature-grid">
           {FEATURES.map((feature) => {
             const Icon = feature.icon;
             return (
-              <div className={`feature-pill fill-${feature.tone}`} key={feature.title}>
+              <div className={`feature-pill fill-${feature.tone}`} key={feature.title} data-reveal>
                 <Icon size={28} strokeWidth={1.75} />
                 <p>
                   <strong>{feature.title}</strong>
@@ -104,9 +75,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      <KindTiles products={products} />
+
       <section className="shop-preview">
         <div className="wrap">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <div>
               <p className="fresh">fresh from the hook</p>
               <h2>On the table this week</h2>
@@ -117,7 +90,7 @@ export default function HomePage() {
           </div>
           {status === "error" ? <QuietTable /> : null}
           {status === "ready" ? (
-            <div className="product-grid">
+            <div className="product-grid" data-reveal>
               {products.map((product) => (
                 <ProductCard key={product.slug} product={product} />
               ))}
@@ -126,9 +99,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      <LovedRow products={products} />
+
       <section className="steps">
         <div className="wrap">
-          <div className="steps-intro">
+          <div className="steps-intro" data-reveal>
             <p className="eyebrow">Custom, without the fuss</p>
             <h2>Made for your corner</h2>
           </div>
@@ -136,9 +111,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      <CustomerNotes />
+
+      <StudioReel />
+
       <section className="studio">
         <div className="studio-wrap">
-          <figure className="polaroid">
+          <figure className="polaroid" data-reveal>
             <img
               src="/images/crochet-studio.jpg"
               alt="Hands crocheting lilac yarn at a sunlit table"
@@ -146,7 +125,7 @@ export default function HomePage() {
             />
             <figcaption>a sunny afternoon at the table</figcaption>
           </figure>
-          <div className="story">
+          <div className="story" data-reveal>
             <Flower className="story-doodle" />
             <p className="eyebrow">The Heliant Hook studio</p>
             <h2>A small table, a lot of yarn.</h2>
@@ -163,8 +142,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Promises />
+
       <section className="stitch">
-        <div className="stitch-wrap">
+        <div className="stitch-wrap" data-reveal>
           <div>
             <p className="fresh">a little note, now and then</p>
             <h2>

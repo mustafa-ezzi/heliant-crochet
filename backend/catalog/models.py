@@ -30,6 +30,7 @@ class Product(models.Model):
     measurements = models.TextField()
     position = models.PositiveSmallIntegerField(default=0)
     hidden = models.BooleanField(default=False)
+    popular = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["position", "name"]

@@ -11,6 +11,7 @@ const EMPTY = {
   category: "Wear",
   fiber: "",
   hidden: false,
+  popular: false,
   description: "",
   images: [],
   colors: [{ name: "Lilac", hex: "#c9a6e0" }],
@@ -34,6 +35,7 @@ export default function ProductEditorPage() {
         category: product.category,
         fiber: product.fiber,
         hidden: product.hidden,
+        popular: Boolean(product.popular),
         description: product.description,
         images: product.images?.length ? product.images : product.image ? [product.image] : [],
         colors: product.colors.length ? product.colors : EMPTY.colors,
@@ -105,6 +107,7 @@ export default function ProductEditorPage() {
       category: fields.category,
       fiber: fields.fiber.trim(),
       hidden: fields.hidden,
+      popular: fields.popular,
       description: fields.description.trim(),
       images: fields.images,
       colors: fields.colors.filter((color) => color.name.trim()),
@@ -146,6 +149,12 @@ export default function ProductEditorPage() {
           <select value={fields.hidden ? "hidden" : "on_table"} onChange={(event) => set("hidden", event.target.value === "hidden")}>
             <option value="on_table">On the table</option>
             <option value="hidden">Hidden</option>
+          </select>
+        </Field>
+        <Field label="Home page">
+          <select value={fields.popular ? "popular" : "regular"} onChange={(event) => set("popular", event.target.value === "popular")}>
+            <option value="regular">Regular piece</option>
+            <option value="popular">Show in “Loved at the table”</option>
           </select>
         </Field>
         <Field label="Description" error={errors.description}>

@@ -12,7 +12,8 @@ from rest_framework.response import Response
 from catalog.api import catalog_queryset
 from catalog.models import Category, Product, ProductImage, Variant
 from studio.api import serialize_order, text
-from studio.models import SHOP_FONTS, CustomRequest, Order, OrderLine, StitchSignup, StudioSettings
+from studio.instagram import MAX_POSTS, cover_problem, parse_post_link, serialize_post
+from studio.models import SHOP_FONTS, CustomRequest, InstagramPost, Order, OrderLine, StitchSignup, StudioSettings
 from studio.storage import ShelfError, remove_photos, store_photo
 
 OPEN = {Order.Status.PENDING, Order.Status.STITCHING, Order.Status.SHIPPED}
@@ -98,6 +99,7 @@ def serialize_admin_product(product):
         "fiber": product.fiber,
         "description": product.description,
         "hidden": product.hidden,
+        "popular": product.popular,
         "image": images[0].src if images else "",
         "images": [image.src for image in images],
         "colors": colors,
@@ -176,6 +178,7 @@ def write_product(request, product=None):
     description = text(body.get("description"))
     category_name = text(body.get("category"))
     hidden = bool(body.get("hidden"))
+    popular = bool(body.get("popular"))
     errors = {}
     if not name:
         errors["name"] = "Name the piece."
@@ -230,6 +233,7 @@ def write_product(request, product=None):
     product.description = description
     product.price_cents = price_cents
     product.hidden = hidden
+    product.popular = popular
     if not creating and product.story == "":
         product.story = description
     product.save()
@@ -544,6 +548,81 @@ def admin_reports(request):
             "orders": money_rows(rows),
         }
     )
+
+
+def instagram_list():
+    return Response([serialize_post(post) for post in InstagramPost.objects.all()])
+
+
+@api_view(["GET", "POST"])
+def admin_instagram(request):
+    refusal = closed(request)
+    if refusal:
+        return refusal
+    if request.method == "GET":
+        return instagram_list()
+    link = parse_post_link(request.data.get("url"))
+    if link is None:
+        return Response({"url": "Paste a post or reel link from instagram.com."}, status=400)
+    url, embed_url = link
+    if InstagramPost.objects.filter(url=url).exists():
+        return Response({"url": "That post is already on the home page."}, status=400)
+    if InstagramPost.objects.count() >= MAX_POSTS:
+        return Response({"url": f"The home page shows up to {MAX_POSTS} posts. Remove one first."}, status=400)
+    cover = text(request.data.get("cover"))
+    problem = cover_problem(cover)
+    if problem:
+        return Response({"cover": problem}, status=400)
+    last = InstagramPost.objects.aggregate(top=Max("position"))["top"]
+    InstagramPost.objects.create(
+        url=url,
+        embed_url=embed_url,
+        caption=text(request.data.get("caption"))[:80],
+        cover=cover,
+        position=0 if last is None else last + 1,
+    )
+    return instagram_list()
+
+
+@api_view(["PATCH", "DELETE"])
+def admin_instagram_detail(request, post_id):
+    refusal = closed(request)
+    if refusal:
+        return refusal
+    post = InstagramPost.objects.filter(pk=post_id).first()
+    if post is None:
+        return Response({"detail": "That post is not on the desk."}, status=404)
+    if request.method == "DELETE":
+        cover = post.cover
+        post.delete()
+        remove_photos([cover])
+        return instagram_list()
+
+    move = text(request.data.get("move"))
+    if move in ("up", "down"):
+        posts = list(InstagramPost.objects.all())
+        index = posts.index(post)
+        other = index - 1 if move == "up" else index + 1
+        if 0 <= other < len(posts):
+            posts[index], posts[other] = posts[other], posts[index]
+            for position, item in enumerate(posts):
+                if item.position != position:
+                    item.position = position
+                    item.save(update_fields=["position"])
+        return instagram_list()
+
+    if "caption" in request.data:
+        post.caption = text(request.data.get("caption"))[:80]
+    if "cover" in request.data:
+        cover = text(request.data.get("cover"))
+        problem = cover_problem(cover)
+        if problem:
+            return Response({"cover": problem}, status=400)
+        if post.cover and post.cover != cover:
+            remove_photos([post.cover])
+        post.cover = cover
+    post.save()
+    return instagram_list()
 
 
 @api_view(["POST"])

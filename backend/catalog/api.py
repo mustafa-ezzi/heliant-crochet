@@ -34,6 +34,7 @@ def serialize_product(product):
         "meta": product.meta,
         "price_cents": product.price_cents,
         "sticker": product.sticker,
+        "popular": product.popular,
         "image": images[0].src if images else "",
         "images": [image.src for image in images],
         "category": product.category.name,

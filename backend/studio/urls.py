@@ -4,6 +4,8 @@ from studio.account import account, register, sign_in, sign_out
 from studio.admin_api import (
     admin_customer_detail,
     admin_customers,
+    admin_instagram,
+    admin_instagram_detail,
     admin_login,
     admin_order_detail,
     admin_orders,
@@ -16,6 +18,7 @@ from studio.admin_api import (
     upload_product_photo,
 )
 from studio.api import create_contact, create_custom, create_order, create_stitch, order_detail, studio_settings
+from studio.instagram import instagram_posts
 
 urlpatterns = [
     path("api/v1/orders", create_order),
@@ -28,6 +31,9 @@ urlpatterns = [
     path("api/v1/account/login", sign_in),
     path("api/v1/account/logout", sign_out),
     path("api/v1/settings", studio_settings),
+    path("api/v1/instagram", instagram_posts),
+    path("api/v1/admin/instagram", admin_instagram),
+    path("api/v1/admin/instagram/<int:post_id>", admin_instagram_detail),
     path("api/v1/admin/session", admin_session),
     path("api/v1/admin/login", admin_login),
     path("api/v1/admin/dashboard", dashboard),

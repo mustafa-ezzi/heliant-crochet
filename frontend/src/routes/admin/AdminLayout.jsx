@@ -12,6 +12,7 @@ const LINKS = [
   { to: "/admin/orders", label: "Orders" },
   { to: "/admin/customers", label: "Customers" },
   { to: "/admin/reports", label: "Reports" },
+  { to: "/admin/instagram", label: "Instagram" },
 ];
 
 function titleFor(pathname) {
@@ -22,6 +23,7 @@ function titleFor(pathname) {
   if (pathname.startsWith("/admin/orders")) return "Orders";
   if (pathname.startsWith("/admin/customers")) return "Customers";
   if (pathname.startsWith("/admin/reports")) return "Orders report";
+  if (pathname.startsWith("/admin/instagram")) return "Instagram posts";
   return "Dashboard";
 }
 

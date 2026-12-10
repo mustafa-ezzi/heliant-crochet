@@ -1,8 +1,8 @@
 import { Instagram, PackageCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { INSTAGRAM } from "../lib/brand";
 import BrandLockup from "./BrandLockup";
-
-const INSTAGRAM = "https://www.instagram.com/heliant.hook/";
+import StretchWord from "./StretchWord";
 
 export default function Footer() {
   return (
@@ -40,6 +40,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        <StretchWord />
         <div className="wrap">
           <p className="footer-fine">© 2026 Heliant Hook. Stitched with care.</p>
           <p className="footer-credit">

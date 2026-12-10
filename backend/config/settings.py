@@ -96,6 +96,8 @@ def origin_list(name):
 LOCAL_ORIGINS = [
     "http://127.0.0.1:5173",
     "http://localhost:5173",
+    "http://127.0.0.1:5174",
+    "http://localhost:5174",
 ]
 CORS_ALLOWED_ORIGINS = list(dict.fromkeys(LOCAL_ORIGINS + origin_list("CORS_ALLOWED_ORIGINS")))
 CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(LOCAL_ORIGINS + origin_list("CSRF_TRUSTED_ORIGINS")))

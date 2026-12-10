@@ -89,6 +89,18 @@ class StudioSettings(models.Model):
         return settings
 
 
+class InstagramPost(models.Model):
+    url = models.URLField(max_length=200)
+    embed_url = models.URLField(max_length=220)
+    caption = models.CharField(max_length=80, blank=True)
+    cover = models.TextField(blank=True)
+    position = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+
 class StitchSignup(models.Model):
     email = models.EmailField()
     created_at = models.DateTimeField(auto_now_add=True)

@@ -16,6 +16,7 @@ import AdminLayout from "./routes/admin/AdminLayout";
 import AdminLogin from "./routes/admin/AdminLogin";
 import CustomersPage from "./routes/admin/CustomersPage";
 import DashboardPage from "./routes/admin/DashboardPage";
+import InstagramPage from "./routes/admin/InstagramPage";
 import OrderDetailPage from "./routes/admin/OrderDetailPage";
 import OrdersPage from "./routes/admin/OrdersPage";
 import ProductEditorPage from "./routes/admin/ProductEditorPage";
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="orders/:id" element={<OrderDetailPage />} />
         <Route path="customers" element={<CustomersPage />} />
         <Route path="reports" element={<ReportsPage />} />
+        <Route path="instagram" element={<InstagramPage />} />
       </Route>
       <Route path="admin/*" element={<Navigate to="/admin" replace />} />
     </Routes>

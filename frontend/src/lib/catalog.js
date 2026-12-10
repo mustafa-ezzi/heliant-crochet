@@ -10,6 +10,7 @@ export function toProduct(row) {
     meta: row.meta,
     price: row.price_cents / 100,
     sticker: row.sticker,
+    popular: Boolean(row.popular),
     image: images[0] || "",
     images,
     category: row.category,
@@ -87,6 +88,24 @@ export function useProducts() {
   }, []);
 
   return state;
+}
+
+export function useInstagramPosts() {
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    let cancel = false;
+    getJson("/api/v1/instagram")
+      .then((result) => {
+        if (!cancel && Array.isArray(result.data)) setPosts(result.data);
+      })
+      .catch(() => {});
+    return () => {
+      cancel = true;
+    };
+  }, []);
+
+  return posts;
 }
 
 export function useProduct(slug) {
