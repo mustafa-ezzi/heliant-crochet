@@ -3723,8 +3723,8 @@ h2 .scribble {
   }
 
   .hero-x-stage {
-    height: auto;
-    min-height: calc(100svh - var(--header-h) - 38px);
+    height: calc(100svh - var(--header-h) - 38px);
+    min-height: 520px;
   }
 
   .hero-x-inner {
