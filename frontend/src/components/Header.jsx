@@ -35,7 +35,7 @@ export default function Header() {
   return (
     <div className="header-sticky">
       <header className="header">
-        <div className={user ? "header-inner is-signed-in" : "header-inner"}>
+        <div className="header-inner">
           <BrandLockup />
           <nav className="nav" aria-label="Shop">
             {LINKS.map((link) => (
@@ -47,14 +47,13 @@ export default function Header() {
           <div className="header-actions">
             <NavLink
               to="/account"
-              className={user ? "account-chip" : "icon-btn account-link"}
+              className="icon-btn account-link"
               aria-label={user ? `${user.name}, account` : "Account"}
             >
-              <UserRound size={20} strokeWidth={2} />
-              {user ? <span className="account-name">{user.name}</span> : null}
+              <UserRound size={20} strokeWidth={1.8} />
             </NavLink>
             <NavLink to="/cart" className="icon-btn" aria-label={`Bag, ${pieces}`}>
-              <ShoppingBag size={20} strokeWidth={2} />
+              <ShoppingBag size={20} strokeWidth={1.8} />
               <span className="cart-count">{count}</span>
             </NavLink>
             <button
@@ -65,7 +64,7 @@ export default function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((value) => !value)}
             >
-              {open ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
+              {open ? <X size={20} strokeWidth={1.8} /> : <Menu size={20} strokeWidth={1.8} />}
             </button>
           </div>
         </div>
