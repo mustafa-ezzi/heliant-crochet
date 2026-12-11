@@ -409,7 +409,7 @@ a {
   box-shadow: 2px 2px 0 rgba(60, 20, 95, 0.18);
 }
 
-.menu-btn {
+.header .menu-btn {
   display: none;
 }
 
@@ -723,7 +723,7 @@ a {
     display: none;
   }
 
-  .menu-btn {
+  .header .menu-btn {
     display: grid;
   }
 
