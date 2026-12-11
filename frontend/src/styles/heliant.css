@@ -161,7 +161,6 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  isolation: isolate;
 }
 
 .header {
@@ -169,11 +168,10 @@ a {
   height: var(--header-h);
   display: flex;
   align-items: center;
-  overflow: hidden;
-  background: rgba(255, 252, 250, 0.55);
+  background: rgba(255, 248, 243, 0.42);
   border-bottom: 1px solid rgba(60, 20, 95, 0.14);
-  backdrop-filter: blur(18px) saturate(1.35);
-  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(28px) saturate(1.45);
+  -webkit-backdrop-filter: blur(28px) saturate(1.45);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.55),
     0 4px 0 rgba(215, 182, 234, 0.55),
@@ -418,12 +416,12 @@ a {
 .mobile-sheet {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 252, 250, 0.62);
+  background: rgba(255, 248, 243, 0.48);
   border-bottom: 1px solid rgba(60, 20, 95, 0.14);
   border-top: 1px solid rgba(255, 255, 255, 0.45);
   padding: 18px 0 22px;
-  backdrop-filter: blur(18px) saturate(1.35);
-  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(28px) saturate(1.45);
+  -webkit-backdrop-filter: blur(28px) saturate(1.45);
   box-shadow:
     0 4px 0 rgba(215, 182, 234, 0.45),
     0 14px 28px rgba(60, 20, 95, 0.08);
